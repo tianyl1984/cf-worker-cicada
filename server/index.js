@@ -1,6 +1,7 @@
 import auth from './auth.js';
 import util from './util.js';
 import service from './service.js';
+import taskUtil from './taskUtil.js';
 
 export default {
     async fetch(request, env, ctx) {
@@ -10,6 +11,13 @@ export default {
             console.error('Unhandled error:', err);
             return new Response(err.message, { status: 500 });
         }
+    },
+
+    async scheduled(event, env, ctx) {
+        ctx.waitUntil(
+            taskUtil.runDueTasks(env, event.scheduledTime)
+                .catch(err => console.error('scheduled error:', err))
+        );
     },
 };
 

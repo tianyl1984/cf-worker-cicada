@@ -196,11 +196,16 @@ async function deleteChannel(env, id) {
 }
 
 // 供其它业务复用的入口：对所有启用通道逐个发送，单通道异常不影响其它
-async function notify(env, payload) {
+// channelIds（数组）非空时仅向其中的启用通道发送；为空/未传则向所有启用通道发送
+async function notify(env, payload, channelIds) {
     const channels = await listChannels(env);
+    const filter = Array.isArray(channelIds) && channelIds.length > 0;
     const results = [];
     for (const channel of channels) {
         if (!channel.enabled) {
+            continue;
+        }
+        if (filter && !channelIds.includes(channel.id)) {
             continue;
         }
         try {

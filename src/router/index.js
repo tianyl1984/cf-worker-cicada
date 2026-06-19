@@ -13,6 +13,11 @@ const router = createRouter({
       name: 'notify',
       component: () => import('../views/NotifyConfigView.vue'),
     },
+    {
+      path: '/scheduled-task/edit/:id?',
+      name: 'scheduledTaskEdit',
+      component: () => import('../views/ScheduledTaskEditView.vue'),
+    },
   ],
 })
 

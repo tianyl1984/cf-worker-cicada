@@ -43,9 +43,14 @@
 		{
 			"binding": "DB",
 			"database_name": "cicada",
-			"database_id": "<远程库手动创建后填入>"
+			"database_id": "3f1dfa03-775d-4a10-8ff8-c6515ccbb0c3"
 		}
-	]
+	],
+	"triggers": {
+		"crons": [
+			"*/10 * * * *"
+		]
+	}
 	/**
 	 * Environment Variables
 	 * https://developers.cloudflare.com/workers/wrangler/configuration/#environment-variables

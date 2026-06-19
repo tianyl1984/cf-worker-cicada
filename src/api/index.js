@@ -27,6 +27,26 @@ async function testNotify(channel) {
     return await _doFetch('/api/testNotify', channel, false);
 }
 
+async function getScheduledTasks() {
+    return await _doFetch('/api/getScheduledTasks', {}, false);
+}
+
+async function saveScheduledTasks(tasks) {
+    return await _doFetch('/api/saveScheduledTasks', { tasks });
+}
+
+async function saveScheduledTask(task) {
+    return await _doFetch('/api/saveScheduledTask', { task });
+}
+
+async function deleteScheduledTask(id) {
+    return await _doFetch('/api/deleteScheduledTask', { id });
+}
+
+async function runScheduledTaskNow(task) {
+    return await _doFetch('/api/runScheduledTaskNow', task, false);
+}
+
 async function _doFetch(url, body, isShowToast = true) {
     const { showLoading, hideLoading } = useLoading()
     const { showToast } = useSuccessToast()
@@ -80,4 +100,9 @@ export default {
     saveNotifyConfig,
     deleteNotifyChannel,
     testNotify,
+    getScheduledTasks,
+    saveScheduledTasks,
+    saveScheduledTask,
+    deleteScheduledTask,
+    runScheduledTaskNow,
 }
