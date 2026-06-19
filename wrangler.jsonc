@@ -33,10 +33,6 @@
 		{
 			"binding": "authdata",
 			"id": "330bca4f689b415daa51c321882d97c7"
-		},
-		{
-			"binding": "data",
-			"id": "5df89613327341ad8e40cb5ad76bdaf6"
 		}
 	],
 	"d1_databases": [
