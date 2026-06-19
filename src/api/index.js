@@ -11,6 +11,22 @@ function logout() {
     window.location.href = `${BASE_URL}/logout`;
 }
 
+async function getNotifyConfig() {
+    return await _doFetch('/api/getNotifyConfig', {}, false);
+}
+
+async function saveNotifyConfig(config) {
+    return await _doFetch('/api/saveNotifyConfig', config);
+}
+
+async function deleteNotifyChannel(id) {
+    return await _doFetch('/api/deleteNotifyChannel', { id });
+}
+
+async function testNotify(channel) {
+    return await _doFetch('/api/testNotify', channel, false);
+}
+
 async function _doFetch(url, body, isShowToast = true) {
     const { showLoading, hideLoading } = useLoading()
     const { showToast } = useSuccessToast()
@@ -60,4 +76,8 @@ function _checkResp(data) {
 export default {
     getUser,
     logout,
+    getNotifyConfig,
+    saveNotifyConfig,
+    deleteNotifyChannel,
+    testNotify,
 }

@@ -38,6 +38,13 @@
 			"binding": "data",
 			"id": "5df89613327341ad8e40cb5ad76bdaf6"
 		}
+	],
+	"d1_databases": [
+		{
+			"binding": "DB",
+			"database_name": "cicada",
+			"database_id": "<远程库手动创建后填入>"
+		}
 	]
 	/**
 	 * Environment Variables

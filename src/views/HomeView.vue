@@ -25,5 +25,8 @@ onMounted(init);
 <template>
     <div class="container">
         <h1 class="header">xx管理</h1>
+        <div style="margin-bottom: 1rem;">
+            <RouterLink to="/notify" class="btn btn-primary">通知配置</RouterLink>
+        </div>
     </div>
 </template>
